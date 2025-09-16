@@ -1,0 +1,117 @@
+{
+  "name": "@usex/redora",
+  "description": "TypeScript ORM for Redis.",
+  "version": "0.0.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "assets/logo.svg",
+    "./dist"
+  ],
+  "module": "./dist/index.mjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ali-master/redora.git"
+  },
+  "keywords": [
+    "typescript",
+    "redis",
+    "redora",
+    "ts",
+    "orm"
+  ],
+  "author": {
+    "name": "Ali Torki",
+    "url": "https://github.com/ali-master",
+    "email": "ali_4286@live.com"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ali-master/redora/issues"
+  },
+  "homepage": "https://github.com/ali-master/redora#readme",
+  "directories": {
+    "test": "test"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.0.0",
+    "npm": ">=8.0.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "prebuild": "bun run clean",
+    "build": "bunup",
+    "postbuild": "cpx 'src/lua/*.lua' dist/lua",
+    "dev": "bunup --watch",
+    "clean": "bunx rimraf dist",
+    "clean:all": "bunx rimraf dist node_modules",
+    "test:types": "tsc --noEmit",
+    "test": "CI=true vitest",
+    "test:junit": "bun run test --reporter=junit --outputFile=test-report.junit.xml",
+    "test:watch": "bun run test --watch",
+    "test:ui": "bun run test --ui --coverage.enabled=true",
+    "test:coverage": "bun run test run --coverage",
+    "test:debug": "vitest --inspect-brk --pool forks --poolOptions.forks.singleFork",
+    "test:debug:watch": "bun run test:debug --watch --poolOptions.threads.isolate false",
+    "changelog": "auto-changelog -p",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests",
+    "prepublish:beta": "bun run build",
+    "publish:beta": "bun publish --tag beta",
+    "prepublish:npm": "bun run build",
+    "publish:npm": "bun publish",
+    "prerelease": "bun run test",
+    "release": "standard-version",
+    "postrelease": "bun run build && git push --follow-tags origin master && bun publish",
+    "release:beta": "standard-version --prerelease beta",
+    "postrelease:beta": "bun run build && git push --follow-tags origin master && bun publish --tag beta",
+    "prepublish:next": "npm run build",
+    "publish:next": "npm publish --access public --tag next"
+  },
+  "dependencies": {
+    "bluebird": "^3.7.2",
+    "ioredis": "^5.7.0",
+    "redis": "^5.8.2",
+    "reflect-metadata": "^0.2.2",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@types/node": "^24.5.0",
+    "auto-changelog": "^2.5.0",
+    "cpx": "^1.5.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/ui": "^3.2.4",
+    "bunup": "^0.11.25",
+    "prettier": "^3.6.2",
+    "husky": "^9.1.7",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "husky": {
+    "hooks": {
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  },
+  "packageManager": "bun@1.2.22",
+  "publishConfig": {
+    "access": "public"
+  }
+}
